@@ -4,7 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>¿Cómo Preparar Okonomiyaki?</title>
-    <!-- Tailwind CSS CDN -->
+
+    <!-- PASO 9 - ÍTEM 1: Alert de bienvenida antes de que cargue la página -->
+    <script>
+        alert("¡Bienvenido/a a nuestra receta de Okonomiyaki estilo Kansai! Prepárate para cocinar.");
+    </script>
+
+    <!-- Tailwind CSS CDN (Framework solicitado en el Paso 8) -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Font Awesome CDN para los íconos de redes sociales -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -37,6 +43,7 @@
             background-repeat: repeat;
             background-size: 500px 260px;
             background-attachment: fixed;
+            transition: background-color 0.3s ease, color 0.3s ease;
         }
 
         /* Utilidad para iframe responsivo (16:9) */
@@ -54,16 +61,75 @@
             border: 0;
             border-radius: 0.75rem;
         }
+
+        /* =========================================================
+           ESTILOS PARA MODO INCLUSIVO / ALTO CONTRASTE (PASO 9 - ÍTEM 2)
+           Fondos oscuros y letras claras para discapacidad visual
+           ========================================================= */
+        body.modo-inclusivo {
+            background-color: #0d0d0d !important;
+            background-image: none !important;
+            color: #ffffff !important;
+        }
+
+        body.modo-inclusivo header,
+        body.modo-inclusivo section,
+        body.modo-inclusivo footer {
+            border-color: #ffd700 !important;
+        }
+
+        body.modo-inclusivo h1,
+        body.modo-inclusivo h2,
+        body.modo-inclusivo strong {
+            color: #ffd700 !important; /* Amarillo de alto contraste */
+        }
+
+        body.modo-inclusivo p,
+        body.modo-inclusivo li,
+        body.modo-inclusivo span {
+            color: #f5f5f5 !important;
+        }
+
+        body.modo-inclusivo .tarjeta-oscura {
+            background-color: #1a1a1a !important;
+            border: 1px solid #ffd700 !important;
+        }
+
+        body.modo-inclusivo .barra-social {
+            background-color: #1a1a1a !important;
+            border-color: #ffd700 !important;
+        }
+
+        body.modo-inclusivo .enlace-receta {
+            color: #00e5ff !important; /* Cian brillante de alto contraste */
+            text-decoration: underline;
+        }
+
+        body.modo-inclusivo .etiqueta-origen {
+            background-color: #262626 !important;
+            color: #ffd700 !important;
+            border-color: #ffd700 !important;
+        }
     </style>
 </head>
 <body class="text-gray-900 antialiased min-h-screen py-6 px-3 sm:px-6 md:py-10">
 
-    <!-- Contenedor Principal Sin Recuadro Blanco -->
-    <main class="max-w-4xl mx-auto p-2 sm:p-6 md:p-8">
+    <!-- PASO 9 - ÍTEM 2: Botón flotante para activar el Sitio Inclusivo (Alto Contraste) -->
+    <div class="fixed top-4 right-4 z-50">
+        <button id="btnInclusivo" onclick="alternarModoInclusivo()"
+                aria-label="Activar o desactivar modo inclusivo de alto contraste"
+                class="bg-gray-900 hover:bg-black text-white border-2 border-amber-400 font-bold py-2.5 px-4 rounded-full shadow-xl flex items-center gap-2 text-xs sm:text-sm transition-transform hover:scale-105 cursor-pointer">
+            <i class="fa-solid fa-eye"></i>
+            <span id="textoBtnInclusivo">Modo Inclusivo</span>
+        </button>
+    </div>
+
+    <!-- Contenedor Principal -->
+    <main class="max-w-4xl mx-auto p-2 sm:p-6 md:p-8 pt-10 sm:pt-8">
 
         <!-- Encabezado Principal -->
         <header class="text-center mb-8 border-b border-amber-900/20 pb-6">
-            <span class="inline-block bg-amber-200/90 text-brand-red text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-3 shadow-sm border border-amber-300">
+            <span class="etiqueta-origen inline-block bg-amber-200/90 text-brand-red text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-3 shadow-sm border border-amber-300">
                 Gastronomía Japonesa • Osaka
             </span>
             <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-brand-red tracking-tight leading-tight mb-3">
@@ -75,7 +141,7 @@
 
             <!-- Barra de Redes Sociales centrada debajo del título -->
             <div class="flex justify-center my-4">
-                <div class="bg-[#ffeef4]/90 border-2 border-[#ffc2d6] rounded-full px-6 py-2.5 flex items-center justify-center gap-4 sm:gap-6 shadow-md max-w-md w-full backdrop-blur-sm">
+                <div class="barra-social bg-[#ffeef4]/90 border-2 border-[#ffc2d6] rounded-full px-6 py-2.5 flex items-center justify-center gap-4 sm:gap-6 shadow-md max-w-md w-full backdrop-blur-sm">
                     <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" title="WhatsApp" aria-label="Abrir WhatsApp"
                        class="w-10 h-10 sm:w-11 sm:h-11 bg-[#d86b8c] hover:bg-[#c25575] text-white rounded-full flex items-center justify-center transition-transform hover:scale-110 shadow-md">
                         <i class="fa-brands fa-whatsapp text-lg sm:text-xl"></i>
@@ -97,7 +163,7 @@
         </header>
 
         <!-- Sección de Ingredientes -->
-        <section class="mb-10 bg-amber-100/40 rounded-xl p-5 sm:p-7 border border-amber-900/10 shadow-sm">
+        <section class="tarjeta-oscura mb-10 bg-amber-100/40 rounded-xl p-5 sm:p-7 border border-amber-900/10 shadow-sm">
             <h2 class="text-xl sm:text-2xl font-bold text-brand-red mb-4 flex items-center gap-2 border-b border-amber-900/20 pb-2">
                 Ingredientes (2 porciones)
             </h2>
@@ -118,22 +184,22 @@
                 Pasos de preparación
             </h2>
             <ol class="space-y-4">
-                <li class="p-4 rounded-lg bg-white/40 border-l-4 border-brand-orange text-sm sm:text-base shadow-sm">
+                <li class="tarjeta-oscura p-4 rounded-lg bg-white/40 border-l-4 border-brand-orange text-sm sm:text-base shadow-sm">
                     <strong class="text-brand-red">1. Preparar la masa:</strong> En un tazón grande, mezcla la harina y el polvo para hornear. Añade el caldo dashi frío y bate suavemente hasta obtener una masa homogénea. Deja reposar en el refrigerador por 1 hora para mejorar la textura.
                 </li>
-                <li class="p-4 rounded-lg bg-white/40 border-l-4 border-brand-orange text-sm sm:text-base shadow-sm">
+                <li class="tarjeta-oscura p-4 rounded-lg bg-white/40 border-l-4 border-brand-orange text-sm sm:text-base shadow-sm">
                     <strong class="text-brand-red">2. Incorporar el relleno:</strong> Saca la masa del refrigerador. Añade el repollo finamente picado y los huevos. Mezcla todo con una cuchara haciendo movimientos envolventes. No sobremezcles, la consistencia debe ser aireada.
                 </li>
-                <li class="p-4 rounded-lg bg-white/40 border-l-4 border-brand-orange text-sm sm:text-base shadow-sm">
+                <li class="tarjeta-oscura p-4 rounded-lg bg-white/40 border-l-4 border-brand-orange text-sm sm:text-base shadow-sm">
                     <strong class="text-brand-red">3. Cocinar la base:</strong> Calienta una sartén antiadherente a fuego medio con un chorrito de aceite. Vierta la mitad de la mezcla formando un círculo grueso (de unos 2 centímetros de grosor). Dale forma redondeada con una espátula.
                 </li>
-                <li class="p-4 rounded-lg bg-white/40 border-l-4 border-brand-orange text-sm sm:text-base shadow-sm">
+                <li class="tarjeta-oscura p-4 rounded-lg bg-white/40 border-l-4 border-brand-orange text-sm sm:text-base shadow-sm">
                     <strong class="text-brand-red">4. Añadir el cerdo:</strong> Coloca 2 lonjas de panceta sobre la superficie del okonomiyaki. Cocina tapado durante unos 5 minutos hasta que la base esté dorada y el repollo empiece a ablandarse.
                 </li>
-                <li class="p-4 rounded-lg bg-white/40 border-l-4 border-brand-orange text-sm sm:text-base shadow-sm">
+                <li class="tarjeta-oscura p-4 rounded-lg bg-white/40 border-l-4 border-brand-orange text-sm sm:text-base shadow-sm">
                     <strong class="text-brand-red">5. Dar la vuelta:</strong> Da la vuelta al okonomiyaki con cuidado usando dos espátulas. Cocina destapado por otros 5 minutos presionando levemente con una espátula muy ligera, asegurándote de que la carne quede crujiente y bien cocida.
                 </li>
-                <li class="p-4 rounded-lg bg-white/40 border-l-4 border-brand-orange text-sm sm:text-base shadow-sm">
+                <li class="tarjeta-oscura p-4 rounded-lg bg-white/40 border-l-4 border-brand-orange text-sm sm:text-base shadow-sm">
                     <strong class="text-brand-red">6. Decorar y servir:</strong> Dale la vuelta una última vez (dejando la carne hacia arriba). Pásalo a un plato y decóralo haciendo hilos con la salsa okonomiyaki y la mayonesa. Riega con cebollín picado y copos de bonito por encima. ¡Se sirve inmediatamente!
                 </li>
             </ol>
@@ -149,7 +215,9 @@
                     class="w-full h-auto max-h-[500px] object-cover hover:scale-102 transition-transform duration-300"
                 />
             </div>
-            <p class="text-xs sm:text-sm text-gray-700 mt-2 italic font-medium">Plato final de Okonomiyaki servido en sartén de hierro con salsa y mayonesa rayada.</p>
+            <p class="text-xs sm:text-sm text-gray-700 mt-2 italic font-medium">
+                Plato final de Okonomiyaki servido en sartén de hierro con salsa y mayonesa rayada.
+            </p>
         </section>
 
         <!-- Lugar del cual proviene la receta (Mapa de Osaka) -->
@@ -182,8 +250,8 @@
             </div>
         </section>
 
-        <!-- Sección de Más Recetas -->
-        <section class="bg-amber-100/40 rounded-xl p-5 sm:p-7 border border-amber-900/10 shadow-sm">
+        <!-- Sección de Más Recetas (PASO 3: 4 enlaces en pestaña nueva) -->
+        <section class="tarjeta-oscura bg-amber-100/40 rounded-xl p-5 sm:p-7 border border-amber-900/10 shadow-sm">
             <h2 class="text-lg sm:text-xl font-bold text-brand-red mb-4 uppercase tracking-wide">
                 MÁS RECETAS POR SI TE QUEDASTE CON HAMBRE
             </h2>
@@ -191,29 +259,29 @@
                 <li>
                     <a href="https://cookpad.com/es/buscar/yakisoba"
                        target="_blank" rel="noopener noreferrer"
-                       class="text-brand-orange font-bold hover:underline">
-                        • Receta de Yakisoba
+                       class="enlace-receta text-brand-orange font-bold hover:underline">
+                        - Receta de Yakisoba
                     </a>
                 </li>
                 <li>
                     <a href="https://www.recetasgratis.net/receta-de-takoyaki-60032.html"
                        target="_blank" rel="noopener noreferrer"
-                       class="text-brand-orange font-bold hover:underline">
-                        • Receta de Takoyaki
+                       class="enlace-receta text-brand-orange font-bold hover:underline">
+                        - Receta de Takoyaki
                     </a>
                 </li>
                 <li>
                     <a href="https://www.directoalpaladar.com/recetas-de-sopas-y-cremas/como-hacer-ramen-casero-receta-facil"
                        target="_blank" rel="noopener noreferrer"
-                       class="text-brand-orange font-bold hover:underline">
-                        • Receta de Ramen
+                       class="enlace-receta text-brand-orange font-bold hover:underline">
+                        - Receta de Ramen
                     </a>
                 </li>
                 <li>
                     <a href="https://www.bonviveur.es/recetas/gyozas/"
                        target="_blank" rel="noopener noreferrer"
-                       class="text-brand-orange font-bold hover:underline">
-                        • Receta de Gyozas
+                       class="enlace-receta text-brand-orange font-bold hover:underline">
+                        - Receta de Gyozas
                     </a>
                 </li>
             </ul>
@@ -221,26 +289,19 @@
 
         <!-- Barra de Redes Sociales en el Centro al Final de Todo -->
         <section class="mt-8 pt-6 border-t border-amber-900/20 flex justify-center">
-            <div class="bg-[#ffeef4]/90 border-2 border-[#ffc2d6] rounded-full px-6 py-2.5 flex items-center justify-center gap-4 sm:gap-6 shadow-md max-w-md w-full backdrop-blur-sm">
-                <!-- WhatsApp -->
+            <div class="barra-social bg-[#ffeef4]/90 border-2 border-[#ffc2d6] rounded-full px-6 py-2.5 flex items-center justify-center gap-4 sm:gap-6 shadow-md max-w-md w-full backdrop-blur-sm">
                 <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" title="WhatsApp" aria-label="Abrir WhatsApp"
                    class="w-10 h-10 sm:w-11 sm:h-11 bg-[#d86b8c] hover:bg-[#c25575] text-white rounded-full flex items-center justify-center transition-transform hover:scale-110 shadow-md">
                     <i class="fa-brands fa-whatsapp text-lg sm:text-xl"></i>
                 </a>
-
-                <!-- Facebook -->
                 <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" title="Facebook" aria-label="Abrir Facebook"
                    class="w-10 h-10 sm:w-11 sm:h-11 bg-[#d86b8c] hover:bg-[#c25575] text-white rounded-full flex items-center justify-center transition-transform hover:scale-110 shadow-md">
                     <i class="fa-brands fa-facebook-f text-lg sm:text-xl"></i>
                 </a>
-
-                <!-- Instagram -->
                 <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Abrir Instagram"
                    class="w-10 h-10 sm:w-11 sm:h-11 bg-[#d86b8c] hover:bg-[#c25575] text-white rounded-full flex items-center justify-center transition-transform hover:scale-110 shadow-md">
                     <i class="fa-brands fa-instagram text-lg sm:text-xl"></i>
                 </a>
-
-                <!-- YouTube -->
                 <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" title="YouTube" aria-label="Abrir YouTube"
                    class="w-10 h-10 sm:w-11 sm:h-11 bg-[#d86b8c] hover:bg-[#c25575] text-white rounded-full flex items-center justify-center transition-transform hover:scale-110 shadow-md">
                     <i class="fa-brands fa-youtube text-lg sm:text-xl"></i>
@@ -250,10 +311,43 @@
 
     </main>
 
-    <!-- Pie de página -->
-    <footer class="text-center text-xs text-gray-700 font-medium mt-8 pb-4">
+    <!-- Pie de página con botón de datos del creador (PASO 9 - ÍTEM 3) -->
+    <footer class="text-center text-xs text-gray-700 font-medium mt-8 pb-6 space-y-3">
         <p>© Receta de Okonomiyaki - Adaptable para PC, Tablet y Celular</p>
+        <div>
+            <button onclick="mostrarDatosCreador()"
+                    class="bg-brand-red hover:bg-brand-orange text-white font-bold py-2 px-5 rounded-lg shadow-md transition-colors cursor-pointer text-xs sm:text-sm">
+                <i class="fa-solid fa-user-pen mr-1"></i> Datos del Creador
+            </button>
+        </div>
     </footer>
+
+    <!-- Funciones JavaScript para el Paso 9 -->
+    <script>
+        // Función para el Ítem 2: Convertir la página en sitio inclusivo (alto contraste)
+        function alternarModoInclusivo() {
+            const cuerpo = document.body;
+            const textoBoton = document.getElementById("textoBtnInclusivo");
+
+            cuerpo.classList.toggle("modo-inclusivo");
+
+            if (cuerpo.classList.contains("modo-inclusivo")) {
+                textoBoton.textContent = "Modo Normal";
+            } else {
+                textoBoton.textContent = "Modo Inclusivo";
+            }
+        }
+
+        // Función para el Ítem 3: Mostrar datos del creador en un alert
+        function mostrarDatosCreador() {
+            alert(
+                "Datos del Creador del Sitio:\n\n" +
+                "• Nombre: Marco Aurelio Amarilla Bobadilla\n" +
+                "• Curso: Desarrollo Web Front-End - Potrero Digital\n" +
+                "• Proyecto: Receta de Okonomiyaki (Estilo Kansai)"
+            );
+        }
+    </script>
 
 </body>
 </html>
