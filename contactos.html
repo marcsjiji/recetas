@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto y Datos del Creador - Receta Okonomiyaki</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            red: '#b32d00',
+                            orange: '#e65c00',
+                            dark: '#3d1c02'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Mismo fondo gastronómico */
+        body {
+            background-color: #f5f2ea;
+            background-image: url("imagenes/fondo.jpg");
+            background-repeat: repeat;
+            background-size: 500px 260px;
+            background-attachment: fixed;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* Estilos para Modo Inclusivo */
+        body.modo-inclusivo {
+            background-color: #0d0d0d !important;
+            background-image: none !important;
+            color: #ffffff !important;
+        }
+        body.modo-inclusivo header,
+        body.modo-inclusivo section,
+        body.modo-inclusivo footer {
+            border-color: #ffd700 !important;
+        }
+        body.modo-inclusivo h1,
+        body.modo-inclusivo h2,
+        body.modo-inclusivo label,
+        body.modo-inclusivo strong {
+            color: #ffd700 !important;
+        }
+        body.modo-inclusivo p,
+        body.modo-inclusivo li,
+        body.modo-inclusivo span {
+            color: #f5f5f5 !important;
+        }
+        body.modo-inclusivo .tarjeta-oscura,
+        body.modo-inclusivo .barra-social {
+            background-color: #1a1a1a !important;
+            border-color: #ffd700 !important;
+        }
+        body.modo-inclusivo .etiqueta-origen {
+            background-color: #262626 !important;
+            color: #ffd700 !important;
+            border-color: #ffd700 !important;
+        }
+        body.modo-inclusivo input,
+        body.modo-inclusivo textarea {
+            background-color: #262626 !important;
+            color: #ffffff !important;
+            border-color: #ffd700 !important;
+        }
+    </style>
+</head>
+<body class="text-gray-900 antialiased min-h-screen py-6 px-3 sm:px-6 md:py-10">
+
+    <!-- Botón flotante Modo Inclusivo -->
+    <div class="fixed top-4 right-4 z-50">
+        <button id="btnInclusivo" onclick="alternarModoInclusivo()"
+                aria-label="Activar o desactivar modo inclusivo de alto contraste"
+                class="bg-gray-900 hover:bg-black text-white border-2 border-amber-400 font-bold py-2.5 px-4 rounded-full shadow-xl flex items-center gap-2 text-xs sm:text-sm transition-transform hover:scale-105 cursor-pointer">
+            <i class="fa-solid fa-eye"></i>
+            <span id="textoBtnInclusivo">Modo Inclusivo</span>
+        </button>
+    </div>
+
+    <!-- Contenedor Principal -->
+    <main class="max-w-3xl mx-auto p-2 sm:p-6 md:p-8 pt-10 sm:pt-8">
+
+        <!-- Encabezado -->
+        <header class="text-center mb-8 border-b border-amber-900/20 pb-6">
+            <span class="etiqueta-origen inline-block bg-amber-200/90 text-brand-red text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-3 shadow-sm border border-amber-300">
+                Información y Contacto
+            </span>
+            <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-brand-red tracking-tight leading-tight mb-3">
+                Datos del Creador
+            </h1>
+            <p class="text-sm sm:text-base text-gray-800 font-medium max-w-xl mx-auto">
+                Conoce quién desarrolló este sitio web y envía tus consultas o sugerencias de recetas.
+            </p>
+        </header>
+
+        <!-- Tarjeta con Datos del Creador -->
+        <section class="tarjeta-oscura mb-8 bg-amber-100/50 rounded-xl p-6 sm:p-8 border border-amber-900/15 shadow-sm">
+            <h2 class="text-xl sm:text-2xl font-bold text-brand-red mb-4 flex items-center gap-2 border-b border-amber-900/20 pb-2">
+                <i class="fa-solid fa-id-card"></i> Perfil del Desarrollador
+            </h2>
+            <ul class="space-y-3 text-sm sm:text-base text-gray-800 font-medium">
+                <li><strong>Nombre y Apellido:</strong> Marco Aurelio Amarilla Bobadilla</li>
+                <li><strong>Curso:</strong> Desarrollo Web Front-End — Potrero Digital</li>
+                <li><strong>Proyecto:</strong> Guía paso a paso de Okonomiyaki (Gastronomía Japonesa • Osaka)</li>
+                <li><strong>Tecnologías utilizadas:</strong> HTML5, CSS3, Tailwind CSS y JavaScript</li>
+            </ul>
+        </section>
+
+        <!-- Formulario de Contacto -->
+        <section class="tarjeta-oscura mb-8 bg-white/60 rounded-xl p-6 sm:p-8 border border-amber-900/15 shadow-sm">
+            <h2 class="text-xl sm:text-2xl font-bold text-brand-red mb-4 flex items-center gap-2 border-b border-amber-900/20 pb-2">
+                <i class="fa-solid fa-envelope"></i> Formulario de Contacto
+            </h2>
+            <form onsubmit="enviarFormulario(event)" class="space-y-4">
+                <div>
+                    <label for="nombre" class="block text-sm font-bold text-gray-800 mb-1">Tu Nombre:</label>
+                    <input type="text" id="nombre" required placeholder="Escribe tu nombre"
+                           class="w-full px-4 py-2.5 rounded-lg border border-amber-900/20 bg-white/90 focus:outline-none focus:border-brand-orange text-sm">
+                </div>
+                <div>
+                    <label for="correo" class="block text-sm font-bold text-gray-800 mb-1">Tu Correo Electrónico:</label>
+                    <input type="email" id="correo" required placeholder="ejemplo@correo.com"
+                           class="w-full px-4 py-2.5 rounded-lg border border-amber-900/20 bg-white/90 focus:outline-none focus:border-brand-orange text-sm">
+                </div>
+                <div>
+                    <label for="mensaje" class="block text-sm font-bold text-gray-800 mb-1">Mensaje o Sugerencia:</label>
+                    <textarea id="mensaje" rows="4" required placeholder="Escribe aquí tu consulta sobre la receta..."
+                              class="w-full px-4 py-2.5 rounded-lg border border-amber-900/20 bg-white/90 focus:outline-none focus:border-brand-orange text-sm"></textarea>
+                </div>
+                <button type="submit"
+                        class="w-full sm:w-auto bg-brand-red hover:bg-brand-orange text-white font-bold py-2.5 px-6 rounded-lg shadow-md transition-colors cursor-pointer text-sm">
+                    <i class="fa-solid fa-paper-plane mr-1"></i> Enviar Mensaje
+                </button>
+            </form>
+        </section>
+
+        <!-- Barra de Redes Sociales en Amarillo Claro -->
+        <section class="mt-8 pt-6 border-t border-amber-900/20 flex justify-center">
+            <div class="barra-social bg-amber-100/90 border-2 border-amber-300 rounded-full px-6 py-2.5 flex items-center justify-center gap-4 sm:gap-6 shadow-md max-w-md w-full backdrop-blur-sm">
+                <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" title="WhatsApp" aria-label="Abrir WhatsApp"
+                   class="w-10 h-10 sm:w-11 sm:h-11 bg-amber-500 hover:bg-amber-600 text-white rounded-full flex items-center justify-center transition-transform hover:scale-110 shadow-md">
+                    <i class="fa-brands fa-whatsapp text-lg sm:text-xl"></i>
+                </a>
+                <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" title="Facebook" aria-label="Abrir Facebook"
+                   class="w-10 h-10 sm:w-11 sm:h-11 bg-amber-500 hover:bg-amber-600 text-white rounded-full flex items-center justify-center transition-transform hover:scale-110 shadow-md">
+                    <i class="fa-brands fa-facebook-f text-lg sm:text-xl"></i>
+                </a>
+                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Abrir Instagram"
+                   class="w-10 h-10 sm:w-11 sm:h-11 bg-amber-500 hover:bg-amber-600 text-white rounded-full flex items-center justify-center transition-transform hover:scale-110 shadow-md">
+                    <i class="fa-brands fa-instagram text-lg sm:text-xl"></i>
+                </a>
+                <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" title="YouTube" aria-label="Abrir YouTube"
+                   class="w-10 h-10 sm:w-11 sm:h-11 bg-amber-500 hover:bg-amber-600 text-white rounded-full flex items-center justify-center transition-transform hover:scale-110 shadow-md">
+                    <i class="fa-brands fa-youtube text-lg sm:text-xl"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- Botón para volver a la receta -->
+        <div class="text-center mt-8">
+            <a href="index.html"
+               class="inline-flex items-center gap-2 bg-gray-800 hover:bg-black text-white font-bold py-2.5 px-6 rounded-lg shadow-md transition-colors text-sm">
+                <i class="fa-solid fa-arrow-left"></i> Volver a la Receta
+            </a>
+        </div>
+
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="text-center text-xs text-gray-700 font-medium mt-8 pb-6">
+        <p>© Receta de Okonomiyaki - Página de Contacto</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        function alternarModoInclusivo() {
+            const cuerpo = document.body;
+            const textoBoton = document.getElementById("textoBtnInclusivo");
+
+            cuerpo.classList.toggle("modo-inclusivo");
+
+            if (cuerpo.classList.contains("modo-inclusivo")) {
+                textoBoton.textContent = "Modo Normal";
+            } else {
+                textoBoton.textContent = "Modo Inclusivo";
+            }
+        }
+
+        function enviarFormulario(evento) {
+            evento.preventDefault();
+            const nombre = document.getElementById("nombre").value;
+            alert("¡Gracias por tu mensaje, " + nombre + "! Nos pondremos en contacto pronto.");
+            evento.target.reset();
+        }
+    </script>
+
+</body>
+</html>
