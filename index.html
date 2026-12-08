@@ -5,12 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>¿Cómo Preparar Okonomiyaki?</title>
 
-    <!-- PASO 9 - ÍTEM 1: Alert de bienvenida antes de que cargue la página -->
-    <script>
-        alert("¡Bienvenido/a a nuestra receta de Okonomiyaki estilo Kansai! Prepárate para cocinar.");
-    </script>
-
-    <!-- Tailwind CSS CDN (Framework solicitado en el Paso 8) -->
+    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Font Awesome CDN para los íconos de redes sociales -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -36,7 +31,7 @@
         }
     </script>
     <style>
-        /* Fondo gastronómico con la textura ilustrada seamless */
+        /* Fondo gastronómico normal */
         body {
             background-color: #f5f2ea;
             background-image: url("imagenes/fondo.jpg");
@@ -63,8 +58,7 @@
         }
 
         /* =========================================================
-           ESTILOS PARA MODO INCLUSIVO / ALTO CONTRASTE (PASO 9 - ÍTEM 2)
-           Fondos oscuros y letras claras para discapacidad visual
+           ESTILOS PARA MODO OSCURO / ALTO CONTRASTE
            ========================================================= */
         body.modo-inclusivo {
             background-color: #0d0d0d !important;
@@ -81,12 +75,12 @@
         body.modo-inclusivo h1,
         body.modo-inclusivo h2,
         body.modo-inclusivo strong {
-            color: #ffd700 !important; /* Amarillo de alto contraste */
+            color: #ffd700 !important;
         }
 
         body.modo-inclusivo p,
         body.modo-inclusivo li,
-        body.modo-inclusivo span {
+        body.modo-inclusivo footer p {
             color: #f5f5f5 !important;
         }
 
@@ -101,7 +95,7 @@
         }
 
         body.modo-inclusivo .enlace-receta {
-            color: #00e5ff !important; /* Cian brillante de alto contraste */
+            color: #00e5ff !important;
             text-decoration: underline;
         }
 
@@ -114,13 +108,13 @@
 </head>
 <body class="text-gray-900 antialiased min-h-screen py-6 px-3 sm:px-6 md:py-10">
 
-  <!-- Audio conectado a tu archivo local -->
+    <!-- Audio conectado a tu archivo local -->
     <audio id="audioAmbiente" loop preload="auto">
         <source src="musica/cancion.mp3" type="audio/mpeg">
         Tu navegador no soporta el elemento de audio.
     </audio>
 
-    <!-- Botón flotante en la esquina superior izquierda: Música de Ambiente -->
+    <!-- Botón flotante superior izquierda: Música de Ambiente -->
     <div class="fixed top-4 left-4 z-50">
         <button id="btnMusica" onclick="alternarMusica()"
                 aria-label="Reproducir o pausar música de ambiente"
@@ -130,7 +124,7 @@
         </button>
     </div>
 
-    <!-- PASO 9 - ÍTEM 2: Botón flotante para activar el Sitio Inclusivo (Alto Contraste) -->
+    <!-- Botón flotante superior derecha: Modo Oscuro -->
     <div class="fixed top-4 right-4 z-50">
         <button id="btnInclusivo" onclick="alternarModoInclusivo()"
                 aria-label="Activar o desactivar modo inclusivo de alto contraste"
@@ -141,7 +135,7 @@
     </div>
 
     <!-- Contenedor Principal -->
-    <main class="max-w-4xl mx-auto p-2 sm:p-6 md:p-8 pt-10 sm:pt-8">
+    <main class="max-w-4xl mx-auto p-2 sm:p-6 md:p-8 pt-14 sm:pt-10">
 
         <!-- Encabezado Principal -->
         <header class="text-center mb-8 border-b border-amber-900/20 pb-6">
@@ -155,7 +149,7 @@
                 Aprende a preparar el auténtico Okonomiyaki estilo Kansai en casa con esta guía paso a paso.
             </p>
 
-            <!-- Barra de Redes Sociales centrada debajo del título (Amarillo Claro) -->
+            <!-- Barra de Redes Sociales -->
             <div class="flex justify-center my-4">
                 <div class="barra-social bg-amber-100/90 border-2 border-amber-300 rounded-full px-6 py-2.5 flex items-center justify-center gap-4 sm:gap-6 shadow-md max-w-md w-full backdrop-blur-sm">
                     <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" title="WhatsApp" aria-label="Abrir WhatsApp"
@@ -236,7 +230,7 @@
             </p>
         </section>
 
-        <!-- Lugar del cual proviene la receta (Mapa de Osaka) -->
+        <!-- Mapa de Osaka -->
         <section class="mb-10">
             <h2 class="text-xl sm:text-2xl font-bold text-brand-red mb-4 flex items-center gap-2 border-b border-amber-900/20 pb-2">
                 Lugar del cual proviene la receta
@@ -251,7 +245,7 @@
             </div>
         </section>
 
-        <!-- Video Explicativo (Enlace embed corregido) -->
+        <!-- Video Explicativo -->
         <section class="mb-10">
             <h2 class="text-xl sm:text-2xl font-bold text-brand-red mb-4 flex items-center gap-2 border-b border-amber-900/20 pb-2">
                 Video explicativo
@@ -266,7 +260,7 @@
             </div>
         </section>
 
-        <!-- Sección de Más Recetas (PASO 3: 4 enlaces en pestaña nueva) -->
+        <!-- Sección de Más Recetas -->
         <section class="tarjeta-oscura bg-amber-100/40 rounded-xl p-5 sm:p-7 border border-amber-900/10 shadow-sm">
             <h2 class="text-lg sm:text-xl font-bold text-brand-red mb-4 uppercase tracking-wide">
                 MÁS RECETAS POR SI TE QUEDASTE CON HAMBRE
@@ -276,34 +270,34 @@
                     <a href="https://cookpad.com/es/buscar/yakisoba"
                        target="_blank" rel="noopener noreferrer"
                        class="enlace-receta text-brand-orange font-bold hover:underline">
-- Receta de Yakisoba
+                        - Receta de Yakisoba
                     </a>
                 </li>
                 <li>
                     <a href="https://bonviveur.com/es/recetas/takoyaki-de-pulpo"
                        target="_blank" rel="noopener noreferrer"
                        class="enlace-receta text-brand-orange font-bold hover:underline">
-- Receta de Takoyaki
+                        - Receta de Takoyaki
                     </a>
                 </li>
                 <li>
                     <a href="https://recetasdecocina.elmundo.es/2025/03/como-hacer-ramen-receta-facil-del-famoso-guiso-japones.html"
                        target="_blank" rel="noopener noreferrer"
                        class="enlace-receta text-brand-orange font-bold hover:underline">
-- Receta de Ramen
+                        - Receta de Ramen
                     </a>
                 </li>
                 <li>
                     <a href="https://www.paulinacocina.net/gyozas-caseras/33062"
                        target="_blank" rel="noopener noreferrer"
                        class="enlace-receta text-brand-orange font-bold hover:underline">
-- Receta de Gyozas
+                        - Receta de Gyozas
                     </a>
                 </li>
             </ul>
         </section>
 
-        <!-- Barra de Redes Sociales en el Centro al Final de Todo (Amarillo Claro) -->
+        <!-- Barra de Redes Sociales al Final -->
         <section class="mt-8 pt-6 border-t border-amber-900/20 flex justify-center">
             <div class="barra-social bg-amber-100/90 border-2 border-amber-300 rounded-full px-6 py-2.5 flex items-center justify-center gap-4 sm:gap-6 shadow-md max-w-md w-full backdrop-blur-sm">
                 <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" title="WhatsApp" aria-label="Abrir WhatsApp"
@@ -327,7 +321,7 @@
 
     </main>
 
-    <!-- Pie de página con enlace a la segunda página (contactos.html) -->
+    <!-- Pie de página -->
     <footer class="text-center text-xs text-gray-700 font-medium mt-8 pb-6 space-y-3">
         <p>© Receta de Okonomiyaki - Adaptable para PC, Tablet y Celular</p>
         <div>
@@ -338,9 +332,14 @@
         </div>
     </footer>
 
-    <!-- Funciones JavaScript para el Paso 9 -->
+    <!-- Funciones JavaScript -->
     <script>
-    // Función para reproducir o pausar la Música de Ambiente
+        // Alert de bienvenida al terminar de cargar la página
+        window.addEventListener("load", function () {
+            alert("¡Bienvenido/a a nuestra receta de Okonomiyaki estilo Kansai! Prepárate para cocinar.");
+        });
+
+        // Función para reproducir o pausar la Música de Ambiente
         function alternarMusica() {
             const audio = document.getElementById("audioAmbiente");
             const textoBoton = document.getElementById("textoBtnMusica");
@@ -358,7 +357,8 @@
                 icono.classList.add("fa-music");
             }
         }
-        // Función para el Ítem 2: Convertir la página en sitio inclusivo (alto contraste)
+
+        // Función para activar/desactivar el Modo Oscuro (Alto Contraste)
         function alternarModoInclusivo() {
             const cuerpo = document.body;
             const textoBoton = document.getElementById("textoBtnInclusivo");
@@ -370,16 +370,6 @@
             } else {
                 textoBoton.textContent = "Modo Oscuro";
             }
-        }
-
-        // Función para el Ítem 3: Mostrar datos del creador en un alert
-        function mostrarDatosCreador() {
-            alert(
-                "Datos del Creador del Sitio:\n\n" +
-                "• Nombre: Marco Aurelio Amarilla Bobadilla\n" +
-                "• Curso: Desarrollo Web Front-End - Potrero Digital\n" +
-                "• Proyecto: Receta de Okonomiyaki (Estilo Kansai)"
-            );
         }
     </script>
 
